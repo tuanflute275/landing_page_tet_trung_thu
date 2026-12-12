@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tết Trung Thu - Trăng Rằm Tháng Tám</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>"/>
+
+    <meta property="og:url" content="https://landing-page-tet-trung-thu.vercel.app/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Tết Trung Thu - Trăng Rằm Tháng Tám"/>
+    <meta property="og:description" content="Chúc bạn một mùa Trung Thu vui vẻ và hạnh phúc!"/>
+    <meta property="og:image" content="./images/og-image.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Tết Trung Thu - Trăng Rằm Tháng Tám"/>
+    <meta name="twitter:description" content="Chúc bạn một mùa Trung Thu vui vẻ và hạnh phúc!"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Quicksand',sans-serif;
+            overflow:hidden;
+            width:100vw;height:100vh;
+            background:#0a0a2e;
+            user-select:none;-webkit-user-select:none;
+            cursor:default;
+        }
+
+        /* === LOADING === */
+        #loading{
+            position:fixed;inset:0;
+            background:radial-gradient(ellipse at center,#1a1a4e 0%,#0a0a2e 100%);
+            z-index:10000;
+            display:flex;flex-direction:column;
+            justify-content:center;align-items:center;
+            transition:opacity 1s ease;
+        }
+        #loading.hide{opacity:0;pointer-events:none}
+        .loading-moon{
+            width:80px;height:80px;
+            background:radial-gradient(circle at 35% 35%,#fff8dc,#ffd700,#daa520);
+            border-radius:50%;
+            box-shadow:0 0 40px rgba(255,215,0,0.6),0 0 80px rgba(255,215,0,0.3),0 0 120px rgba(255,215,0,0.1);
+            animation:moonPulse 2s ease-in-out infinite;
+        }
+        @keyframes moonPulse{
+            0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(255,215,0,0.6),0 0 80px rgba(255,215,0,0.3)}
+            50%{transform:scale(1.1);box-shadow:0 0 60px rgba(255,215,0,0.8),0 0 100px rgba(255,215,0,0.5)}
+        }
+        .loading-text{
+            font-family:'Dancing Script',cursive;
+            color:#ffd700;font-size:20px;
+            margin-top:24px;
+            text-shadow:0 0 15px rgba(255,215,0,0.4);
+            animation:loadDots 1.5s ease-in-out infinite;
+        }
+        @keyframes loadDots{0%,100%{opacity:.4}50%{opacity:1}}
+        .loading-bar-wrap{
+            width:200px;height:3px;
+            background:rgba(255,255,255,0.08);
+            border-radius:3px;margin-top:16px;overflow:hidden;
+        }
+        .loading-bar{
+            height:100%;width:0;
+            background:linear-gradient(90deg,#ffd700,#ff6b35,#ffd700);
+            background-size:200% 100%;border-radius:3px;
+            transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+            animation:shimmerBar 2s linear infinite;
+        }
+        @keyframes shimmerBar{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+        /* === CARD OPENING === */
+        .card-wrapper{
+            position:fixed;inset:0;z-index:999;
+            perspective:1400px;
+            display:flex;align-items:center;justify-content:center;
+            pointer-events:none;
+            background:radial-gradient(ellipse at center,rgba(0,0,0,0.3),rgba(0,0,0,0.7));
+        }
+        .card-wrapper.done{opacity:0;pointer-events:none;transition:opacity 0.6s ease}
+        .card-wrapper.hidden{display:none}
+        .card-front{
+            position:absolute;
+            width:65vw;max-width:380px;
+            height:50vh;max-height:480px;
+            background:linear-gradient(160deg,#c0392b 0%,#8b0000 40%,#5c1a1a 100%);
+            border-radius:16px;
+            border:2px solid rgba(255,215,0,0.6);
+            display:flex;flex-direction:column;
+            align-items:center;justify-content:center;
+            transform-origin:left center;
+            box-shadow:0 25px 80px rgba(0,0,0,0.6),0 0 40px rgba(255,215,0,0.1),inset 0 1px 0 rgba(255,255,255,0.15);
+            pointer-events:auto;cursor:pointer;overflow:hidden;
+        }
+        .card-front::before{
+            content:'🏮 ✦ 🏮';position:absolute;top:16px;
+            font-size:14px;color:rgba(255,255,255,0.3);letter-spacing:12px;
+        }
+        .card-front::after{
+            content:'';position:absolute;inset:8px;
+            border:1px solid rgba(255,215,0,0.15);border-radius:10px;pointer-events:none;
+        }
+        .card-emoji{font-size:50px;margin-bottom:18px;animation:pulse 2s ease-in-out infinite}
+        .card-title{
+            font-family:'Great Vibes',cursive;
+            font-size:clamp(28px,5.5vw,46px);
+            color:#ffd700;
+            text-shadow:0 0 25px rgba(255,215,0,0.5),0 2px 4px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+        .card-subtitle{
+            font-family:'Dancing Script',cursive;
+            font-size:clamp(14px,3vw,19px);
+            color:rgba(255,238,187,0.9);margin-top:12px;
+        }
+        .card-hint{
+            position:absolute;bottom:22px;
+            font-size:12px;color:rgba(255,255,255,0.4);
+            letter-spacing:0.5px;animation:hintPulse 2s ease-in-out infinite;
+        }
+        @keyframes hintPulse{0%,100%{opacity:.4}50%{opacity:.8}}
+        @keyframes cardOpen{
+            0%{transform:rotateY(0);opacity:1}
+            70%{transform:rotateY(-120deg);opacity:1}
+            100%{transform:rotateY(-180deg);opacity:0}
+        }
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+        /* === NIGHT SKY === */
+        #bgLayer{
+            position:fixed;inset:-20px;
+            background:linear-gradient(180deg,#020024 0%,#090979 35%,#0d1b4a 60%,#1a1a4e 100%);
+            z-index:0;
+            transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        #bgOverlay{
+            position:fixed;inset:0;
+            background:radial-gradient(ellipse at 50% 15%,rgba(255,215,0,0.06) 0%,transparent 50%),
+                        radial-gradient(ellipse at center,transparent 0%,rgba(0,0,0,0.3) 100%);
+            z-index:1;
+        }
+
+        /* === STAR CANVAS === */
+        #starCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+        /* === MOON === */
+        .moon-container{
+            position:fixed;
+            top:6%;left:50%;transform:translateX(-50%);
+            z-index:3;pointer-events:none;
+            animation:moonFloat 8s ease-in-out infinite;
+        }
+        .moon{
+            width:clamp(120px,20vw,220px);height:clamp(120px,20vw,220px);
+            background:radial-gradient(circle at 40% 38%,#fffef0 0%,#fff8dc 20%,#ffeaa7 50%,#f0c040 80%,#daa520 100%);
+            border-radius:50%;position:relative;
+            box-shadow:0 0 60px rgba(255,215,0,0.5),0 0 120px rgba(255,215,0,0.3),0 0 200px rgba(255,215,0,0.15),0 0 300px rgba(255,215,0,0.05);
+        }
+        .moon-crater{
+            position:absolute;border-radius:50%;
+            background:radial-gradient(circle,rgba(200,180,100,0.4),rgba(180,160,80,0.2));
+        }
+        .moon-crater:nth-child(1){width:25%;height:25%;top:20%;left:30%}
+        .moon-crater:nth-child(2){width:15%;height:15%;top:50%;left:55%}
+        .moon-crater:nth-child(3){width:20%;height:20%;top:35%;left:15%}
+        .moon-crater:nth-child(4){width:12%;height:12%;top:65%;left:35%}
+        .moon-halo{
+            position:absolute;inset:-30%;border-radius:50%;
+            background:radial-gradient(circle,rgba(255,215,0,0.08) 0%,rgba(255,215,0,0.03) 50%,transparent 70%);
+            animation:haloBreath 4s ease-in-out infinite;
+        }
+        @keyframes haloBreath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+        @keyframes moonFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+
+        /* === MOON RABBIT (Thỏ Ngọc) === */
+        .moon-rabbit{
+            position:absolute;
+            bottom:18%;right:22%;
+            font-size:clamp(24px,4vw,40px);
+            animation:rabbitBounce 3s ease-in-out infinite;
+            filter:drop-shadow(0 0 8px rgba(255,255,255,0.3));
+        }
+        @keyframes rabbitBounce{0%,100%{transform:translateY(0) scaleX(-1)}50%{transform:translateY(-5px) scaleX(-1)}}
+
+        /* === FLOATING LANTERNS === */
+        .lantern{
+            position:fixed;pointer-events:none;z-index:4;
+            animation:lanternFloat linear infinite;
+        }
+        .lantern-body{
+            width:var(--size);height:calc(var(--size)*1.4);
+            background:linear-gradient(180deg,var(--color1),var(--color2));
+            border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;
+            position:relative;
+            box-shadow:0 0 20px var(--glow),0 0 40px var(--glow);
+            animation:lanternSway 3s ease-in-out infinite;
+        }
+        .lantern-body::before{
+            content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+            width:40%;height:8px;
+            background:linear-gradient(180deg,#8b4513,#a0522d);
+            border-radius:3px 3px 0 0;
+        }
+        .lantern-body::after{
+            content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+            width:6px;height:12px;
+            background:linear-gradient(180deg,#8b4513,#654321);
+            border-radius:0 0 3px 3px;
+        }
+        .lantern-light{
+            position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);
+            width:40%;height:40%;
+            background:radial-gradient(circle,rgba(255,255,200,0.9),rgba(255,200,100,0.4),transparent);
+            border-radius:50%;
+            animation:candleFlicker 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes lanternFloat{
+            0%{transform:translateY(110vh) translateX(0);opacity:0}
+            5%{opacity:.9}
+            95%{opacity:.7}
+            100%{transform:translateY(-15vh) translateX(var(--drift));opacity:0}
+        }
+        @keyframes lanternSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+        @keyframes candleFlicker{0%{opacity:.7;transform:translate(-50%,-50%) scale(.9)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+
+        /* === MAIN CONTENT === */
+        #content{
+            position:fixed;inset:0;z-index:10;
+            display:flex;flex-direction:column;
+            align-items:center;justify-content:center;
+            pointer-events:none;gap:4px;
+        }
+        #content>*{pointer-events:auto}
+
+        /* === TITLE === */
+        .title{
+            font-family:'Great Vibes',cursive;
+            font-size:clamp(38px,8vw,80px);font-weight:400;
+            color:#fff;text-align:center;
+            margin-bottom:4px;line-height:1.15;
+            display:flex;flex-wrap:wrap;justify-content:center;
+        }
+        .title-letter{
+            display:inline-block;opacity:0;
+            transform:translateY(-40px) scale(0.5);
+            animation:letterDrop 0.6s ease-out forwards,titleGlow 3s ease-in-out infinite alternate 1.5s;
+            text-shadow:0 0 20px rgba(255,215,0,0.5),0 0 50px rgba(255,165,0,0.3),0 2px 6px rgba(0,0,0,0.6);
+        }
+        .title-letter.space{width:.3em}
+        @keyframes letterDrop{
+            0%{opacity:0;transform:translateY(-50px) scale(0.4) rotate(-12deg)}
+            50%{opacity:1;transform:translateY(6px) scale(1.08) rotate(2deg)}
+            75%{transform:translateY(-4px) scale(0.97) rotate(-1deg)}
+            100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+        }
+        @keyframes titleGlow{
+            0%{text-shadow:0 0 20px rgba(255,215,0,0.5),0 0 50px rgba(255,165,0,0.3),0 2px 6px rgba(0,0,0,0.6)}
+            100%{text-shadow:0 0 35px rgba(255,215,0,0.8),0 0 70px rgba(255,165,0,0.5),0 0 100px rgba(255,100,0,0.2),0 2px 6px rgba(0,0,0,0.6)}
+        }
+
+        /* === GREETING === */
+        .greeting{
+            font-family:'Dancing Script',cursive;
+            font-size:clamp(18px,4vw,30px);
+            color:#ffeebb;text-align:center;
+            text-shadow:0 0 18px rgba(255,200,100,0.3),0 1px 4px rgba(0,0,0,0.5);
+            margin-bottom:14px;min-height:36px;max-width:85vw;
+        }
+
+        /* === COUNTDOWN === */
+        .countdown-wrap{display:flex;gap:8px;margin-bottom:16px;align-items:center}
+        .cd-separator{
+            font-family:'Great Vibes',cursive;
+            font-size:clamp(20px,4vw,32px);
+            color:rgba(255,215,0,0.5);
+            animation:colonPulse 1s ease-in-out infinite;
+            line-height:1;margin-top:-8px;
+        }
+        @keyframes colonPulse{0%,100%{opacity:1}50%{opacity:.3}}
+        .cd-box{
+            background:linear-gradient(180deg,rgba(20,10,40,0.85) 0%,rgba(40,20,60,0.7) 48%,rgba(35,18,55,0.6) 52%,rgba(20,10,40,0.85) 100%);
+            border:1px solid rgba(255,215,0,0.3);border-radius:12px;
+            padding:12px 14px 10px;text-align:center;min-width:64px;
+            backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+            position:relative;overflow:hidden;
+            box-shadow:0 6px 20px rgba(0,0,0,0.5),0 0 15px rgba(255,215,0,0.05),inset 0 1px 0 rgba(255,255,255,0.08);
+            transition:transform 0.3s,box-shadow 0.3s;
+        }
+        .cd-box:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.5),0 0 20px rgba(255,215,0,0.1),inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .cd-box::after{
+            content:'';position:absolute;left:4px;right:4px;top:50%;height:1px;
+            background:linear-gradient(90deg,transparent,rgba(0,0,0,0.3),transparent);pointer-events:none;
+        }
+        .cd-num{
+            font-family:'Great Vibes',cursive;
+            font-size:clamp(26px,5vw,42px);font-weight:700;
+            color:#ffd700;
+            text-shadow:0 0 12px rgba(255,215,0,0.4),0 0 25px rgba(255,100,0,0.15);
+            line-height:1;
+        }
+        .cd-num.flip{animation:numFlip 0.4s cubic-bezier(0.4,0,0.2,1)}
+        @keyframes numFlip{
+            0%{transform:rotateX(90deg) scale(0.8);opacity:0}
+            100%{transform:rotateX(0deg) scale(1);opacity:1}
+        }
+        .cd-label{
+            font-size:9px;color:rgba(255,215,0,0.6);
+            text-transform:uppercase;letter-spacing:2px;margin-top:6px;font-weight:600;
+        }
+
+        /* === QUOTE === */
+        .quote-box{
+            background:linear-gradient(135deg,rgba(0,0,0,0.35),rgba(20,10,40,0.4));
+            border:1px solid rgba(255,215,0,0.15);border-radius:14px;
+            padding:16px 28px;max-width:500px;width:85vw;text-align:center;
+            backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+            margin-bottom:12px;position:relative;
+            box-shadow:0 4px 20px rgba(0,0,0,0.2);
+        }
+        .quote-box::before{
+            content:'\201C';position:absolute;top:6px;left:14px;
+            font-family:'Great Vibes',cursive;font-size:36px;
+            color:rgba(255,215,0,0.15);line-height:1;
+        }
+        .quote-box::after{
+            content:'\201D';position:absolute;bottom:2px;right:14px;
+            font-family:'Great Vibes',cursive;font-size:36px;
+            color:rgba(255,215,0,0.15);line-height:1;
+        }
+        .quote-text{
+            font-family:'Dancing Script',cursive;
+            font-size:clamp(15px,3vw,19px);
+            color:rgba(255,255,255,0.92);line-height:1.6;
+            opacity:1;transition:opacity 0.6s ease;
+        }
+
+        /* === DECORATIVE ELEMENTS === */
+        .deco-lantern-left{
+            position:fixed;top:-5px;left:5%;z-index:5;
+            font-size:clamp(40px,7vw,70px);
+            animation:swingLantern 3s ease-in-out infinite;
+            transform-origin:top center;
+            filter:drop-shadow(0 5px 15px rgba(255,100,0,0.4));
+            cursor:pointer;transition:filter 0.3s;
+        }
+        .deco-lantern-right{
+            position:fixed;top:-5px;right:5%;z-index:5;
+            font-size:clamp(40px,7vw,70px);
+            animation:swingLantern 3s ease-in-out infinite 0.5s;
+            transform-origin:top center;
+            filter:drop-shadow(0 5px 15px rgba(255,100,0,0.4));
+            cursor:pointer;transition:filter 0.3s;
+        }
+        .deco-lantern-left:hover,.deco-lantern-right:hover{
+            filter:drop-shadow(0 5px 25px rgba(255,100,0,0.7));
+        }
+        @keyframes swingLantern{
+            0%,100%{transform:rotate(0deg)}
+            20%{transform:rotate(10deg)}
+            40%{transform:rotate(-8deg)}
+            60%{transform:rotate(5deg)}
+            80%{transform:rotate(-3deg)}
+        }
+
+        .deco-lion{
+            position:fixed;z-index:15;
+            width:clamp(60px,10vw,100px);
+            animation:lionDance 20s linear infinite;
+            pointer-events:none;font-size:clamp(40px,7vw,70px);
+        }
+        @keyframes lionDance{
+            0%{bottom:5%;left:-15%;transform:scaleX(1)}
+            45%{bottom:8%;transform:scaleX(1)}
+            49.9%{left:105%;transform:scaleX(1)}
+            50%{left:105%;transform:scaleX(-1)}
+            95%{bottom:5%;transform:scaleX(-1)}
+            100%{left:-15%;transform:scaleX(-1)}
+        }
+
+        /* === MOONCAKE GIFT === */
+        .gift-box{
+            position:fixed;bottom:18px;left:18px;z-index:20;
+            cursor:pointer;
+            transition:transform 0.3s cubic-bezier(0.4,0,0.2,1),filter 0.3s;
+            font-size:clamp(32px,5vw,50px);line-height:1;
+            filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+            animation:gentleFloat 3.5s ease-in-out infinite;
+        }
+        .gift-box:hover{transform:scale(1.2) rotate(-5deg);filter:drop-shadow(0 6px 18px rgba(255,215,0,0.2))}
+        .gift-box:active{transform:scale(0.9)}
+        .gift-box.opened{animation:giftOpen 0.6s cubic-bezier(0.68,-0.55,0.27,1.55) forwards}
+        @keyframes giftOpen{
+            0%{transform:scale(1)}25%{transform:scale(1.4) rotate(-12deg)}
+            50%{transform:scale(0.85) rotate(8deg)}75%{transform:scale(1.1) rotate(-3deg)}
+            100%{transform:scale(1) rotate(0deg)}
+        }
+        @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+        .gift-popup{
+            position:fixed;bottom:80px;left:18px;
+            background:linear-gradient(135deg,rgba(0,0,0,0.65),rgba(20,10,40,0.7));
+            border:1px solid rgba(255,215,0,0.3);border-radius:14px;
+            padding:14px 22px;color:#ffeebb;
+            font-family:'Dancing Script',cursive;font-size:17px;
+            text-align:center;z-index:25;
+            backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+            white-space:nowrap;
+            animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+            pointer-events:none;
+            box-shadow:0 8px 30px rgba(0,0,0,0.3);
+        }
+        @keyframes popIn{0%{transform:scale(0) translateY(15px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+
+        /* === MUSIC === */
+        .music-ctrl{
+            position:fixed;top:14px;right:14px;z-index:20;
+            display:flex;gap:8px;align-items:center;
+            opacity:0;transition:opacity 0.5s ease;
+        }
+        .music-ctrl.visible{opacity:1}
+        .music-btn{
+            width:38px;height:38px;
+            border:1px solid rgba(255,215,0,0.3);border-radius:50%;
+            background:rgba(0,0,0,0.45);color:#ffd700;font-size:15px;
+            cursor:pointer;display:flex;align-items:center;justify-content:center;
+            backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+            transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+            box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        }
+        .music-btn:hover{
+            background:rgba(255,215,0,0.15);
+            border-color:rgba(255,215,0,0.6);
+            transform:scale(1.08);
+        }
+        .track-name{
+            color:rgba(255,255,255,0.5);font-size:11px;
+            max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;
+        }
+
+        /* === SHARE === */
+        .share-btn{
+            position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;
+            background:rgba(0,0,0,0.4);
+            border:1px solid rgba(255,215,0,0.3);border-radius:25px;
+            padding:10px 22px;color:#ffd700;
+            font-family:'Quicksand',sans-serif;font-size:13px;font-weight:600;
+            cursor:pointer;
+            backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+            transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);overflow:hidden;
+        }
+        .share-btn::before{
+            content:'';position:absolute;top:0;left:-100%;
+            width:100%;height:100%;
+            background:linear-gradient(90deg,transparent,rgba(255,215,0,0.1),transparent);
+            animation:btnShimmer 3s ease-in-out infinite;
+        }
+        @keyframes btnShimmer{0%{left:-100%}50%{left:100%}100%{left:100%}}
+        .share-btn:hover{
+            background:rgba(255,215,0,0.12);
+            border-color:rgba(255,215,0,0.6);
+            transform:translateX(-50%) translateY(-2px);
+        }
+
+        /* === SHARE MODAL === */
+        .modal-overlay{
+            position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;
+            display:none;align-items:center;justify-content:center;
+            backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+        }
+        .modal-overlay.show{display:flex}
+        .modal-box{
+            background:linear-gradient(160deg,#1a1a4e,#0d0d3a);
+            border:1px solid rgba(255,215,0,0.25);border-radius:20px;
+            padding:32px 28px;width:88vw;max-width:380px;text-align:center;
+            box-shadow:0 25px 60px rgba(0,0,0,0.5),0 0 30px rgba(255,215,0,0.05);
+            animation:modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes modalIn{0%{transform:scale(0.85) translateY(20px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+        .modal-box h3{
+            font-family:'Great Vibes',cursive;color:#ffd700;font-size:24px;
+            margin-bottom:20px;text-shadow:0 0 15px rgba(255,215,0,0.2);
+        }
+        .modal-box input{
+            width:100%;padding:12px 16px;
+            border:1px solid rgba(255,215,0,0.2);border-radius:10px;
+            background:rgba(255,255,255,0.07);color:#fff;
+            font-family:'Quicksand',sans-serif;font-size:14px;
+            outline:none;margin-bottom:14px;
+            transition:border-color 0.3s,box-shadow 0.3s;
+        }
+        .modal-box input:focus{border-color:rgba(255,215,0,0.5);box-shadow:0 0 15px rgba(255,215,0,0.08)}
+        .modal-box input::placeholder{color:rgba(255,255,255,0.3)}
+        .modal-box .link-display{
+            background:rgba(0,0,0,0.35);border:1px solid rgba(255,215,0,0.1);
+            border-radius:10px;padding:12px;word-break:break-all;
+            color:#ffeebb;font-size:12px;margin-bottom:14px;display:none;
+        }
+        .modal-actions{display:flex;gap:12px;justify-content:center;margin-top:4px}
+        .modal-actions button{
+            padding:10px 24px;border-radius:25px;border:1px solid rgba(255,215,0,0.3);
+            font-family:'Quicksand',sans-serif;font-size:13px;font-weight:600;
+            cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,#ffd700,#e8a000);
+            color:#1a0505;font-weight:700;border:none !important;
+            box-shadow:0 4px 15px rgba(255,215,0,0.2);
+        }
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,215,0,0.3)}
+        .btn-secondary{background:rgba(255,255,255,0.05);color:rgba(255,215,0,0.8)}
+        .btn-secondary:hover{background:rgba(255,255,255,0.1);color:#ffd700}
+
+        /* === SPARKLE CURSOR === */
+        .sparkle{
+            position:fixed;pointer-events:none;z-index:50;border-radius:50%;
+            animation:sparkleFade 0.7s ease-out forwards;
+        }
+        @keyframes sparkleFade{
+            0%{transform:scale(1) translateY(0);opacity:1}
+            100%{transform:scale(0) translateY(-25px);opacity:0}
+        }
+
+        /* === CONFETTI === */
+        .confetti{
+            position:fixed;z-index:50;pointer-events:none;
+            animation:confettiFall 3.5s cubic-bezier(0.25,0,0.35,1) forwards;
+        }
+        @keyframes confettiFall{
+            0%{transform:translateY(0) rotate(0) scale(1);opacity:1}
+            80%{opacity:.8}
+            100%{transform:translateY(100vh) rotate(900deg) scale(0.3);opacity:0}
+        }
+
+        /* === TWINKLE STARS OVERLAY === */
+        .twinkle-star{
+            position:fixed;pointer-events:none;z-index:3;
+            animation:twinkle var(--dur) ease-in-out infinite;
+            animation-delay:var(--delay);
+            text-shadow:0 0 4px currentColor;
+        }
+        @keyframes twinkle{
+            0%,100%{opacity:.15;transform:scale(0.7)}
+            50%{opacity:.9;transform:scale(1.3)}
+        }
+
+        /* === FIREFLY === */
+        .firefly{
+            position:fixed;pointer-events:none;z-index:4;
+            width:4px;height:4px;border-radius:50%;
+            background:#ffd700;
+            box-shadow:0 0 6px #ffd700,0 0 12px #ffa500;
+            animation:fireflyMove var(--dur) ease-in-out infinite;
+            animation-delay:var(--delay);
+        }
+        @keyframes fireflyMove{
+            0%{transform:translate(0,0);opacity:0}
+            20%{opacity:1}
+            50%{transform:translate(var(--dx),var(--dy));opacity:.6}
+            80%{opacity:.8}
+            100%{transform:translate(0,0);opacity:0}
+        }
+
+        /* === FIREWORK === */
+        .firework-particle{
+            position:fixed;width:3px;height:3px;border-radius:50%;
+            pointer-events:none;z-index:55;
+        }
+
+        /* === CLICK HINT === */
+        .click-hint{
+            position:fixed;bottom:56px;left:0;right:0;text-align:center;z-index:20;
+            color:rgba(255,255,255,0.55);font-size:13px;font-weight:500;
+            animation:hintPulse 2s ease-in-out infinite;pointer-events:none;
+            transition:opacity 1s;
+        }
+
+        /* === CLOUD WISPS === */
+        .cloud{
+            position:fixed;z-index:2;pointer-events:none;
+            background:radial-gradient(ellipse,rgba(200,200,255,0.06) 0%,transparent 70%);
+            border-radius:50%;
+            animation:cloudDrift linear infinite;
+        }
+        @keyframes cloudDrift{
+            0%{transform:translateX(-200px)}
+            100%{transform:translateX(calc(100vw + 200px))}
+        }
+
+        /* === RESPONSIVE === */
+        @media(max-width:600px){
+            .cd-box{padding:8px 10px;min-width:50px}
+            .cd-label{font-size:8px;letter-spacing:1px}
+            .cd-separator{font-size:18px}
+            .countdown-wrap{gap:4px}
+            .quote-box{padding:12px 18px}
+            .music-ctrl{top:8px;right:8px}
+            .music-btn{width:34px;height:34px;font-size:13px}
+            .track-name{display:none}
+            .gift-box{bottom:12px;left:12px}
+            .gift-popup{bottom:65px;left:12px;font-size:14px;padding:10px 16px;white-space:normal;max-width:240px}
+            .share-btn{padding:8px 18px;font-size:12px}
+            .card-front{width:75vw;height:55vh}
+        }
+        @media(max-width:360px){
+            .cd-box{padding:6px 8px;min-width:42px}
+            .title{font-size:clamp(28px,8vw,40px)}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background -->
+<div id="bgLayer"></div>
+<div id="bgOverlay"></div>
+
+<!-- Star Canvas -->
+<canvas id="starCanvas"></canvas>
+
+<!-- Card Opening -->
+<div class="card-wrapper" id="cardWrapper">
+    <div class="card-front" id="cardFront">
+        <div class="card-emoji">🥮</div>
+        <div class="card-title">Tết Trung Thu</div>
+        <div class="card-subtitle">Bạn có một lời chúc đặc biệt</div>
+        <div class="card-hint">nhấn để mở thiệp...</div>
+    </div>
+</div>
+
+<!-- Loading Screen -->
+<div id="loading">
+    <div class="loading-moon"></div>
+    <div class="loading-text">Trăng đang lên...</div>
+    <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loadingBar"></div>
+    </div>
+</div>
+
+<!-- Moon -->
+<div class="moon-container" id="moonContainer">
+    <div class="moon-halo"></div>
+    <div class="moon">
+        <div class="moon-crater"></div>
+        <div class="moon-crater"></div>
+        <div class="moon-crater"></div>
+        <div class="moon-crater"></div>
+        <div class="moon-rabbit">🐇</div>
+    </div>
+</div>
+
+<!-- Decorative Lanterns (top) -->
+<div class="deco-lantern-left" id="lanternLeft">🏮</div>
+<div class="deco-lantern-right" id="lanternRight">🏮</div>
+
+<!-- Lion Dance -->
+<div class="deco-lion" id="lionDance">🦁</div>
+
+<!-- Gift Box (Mooncake) -->
+<div class="gift-box" id="giftBox" title="Nhấn để nhận lời chúc!">🥮</div>
+
+<!-- Main Content -->
+<div id="content">
+    <div class="title" id="titleText">Tết Trung Thu</div>
+    <div class="greeting" id="greetingText"></div>
+
+    <div class="countdown-wrap" id="countdown">
+        <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Ngày</div>
+        </div>
+        <span class="cd-separator">:</span>
+        <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Giờ</div>
+        </div>
+        <span class="cd-separator">:</span>
+        <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Phút</div>
+        </div>
+        <span class="cd-separator">:</span>
+        <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Giây</div>
+        </div>
+    </div>
+
+    <div class="quote-box">
+        <div class="quote-text" id="quoteText"></div>
+    </div>
+</div>
+
+<!-- Music Controls -->
+<div class="music-ctrl" id="musicCtrl">
+    <span class="track-name" id="trackName"></span>
+    <button class="music-btn" id="playBtn" title="Phát/Dừng nhạc">&#9654;</button>
+    <button class="music-btn" id="nextBtn" title="Bài tiếp">&#9197;</button>
+</div>
+
+<!-- Share -->
+<button class="share-btn" id="shareBtn">&#127982; Gửi bạn bè</button>
+
+<!-- Click hint -->
+<div class="click-hint" id="clickHint">Nhấn vào đèn lồng để bắt đầu nhạc 🏮</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+    <div class="modal-box">
+        <h3>&#127982; Gửi lời chúc Trung Thu</h3>
+        <input type="text" id="friendName" placeholder="Nhập tên người nhận..." autocomplete="off"/>
+        <div class="link-display" id="linkDisplay"></div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="modalCloseBtn">Đóng</button>
+            <button class="btn-primary" id="copyBtn">Tạo link</button>
+        </div>
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" preload="auto"></audio>
+
+<script>
+(function(){
+    // === CARD OPENING ===
+    var cardWrapper = document.getElementById('cardWrapper');
+    var cardFront = document.getElementById('cardFront');
+    var cardClicked = false;
+
+    function dismissCard(){
+        if(cardClicked) return;
+        cardClicked = true;
+        cardFront.style.animation = 'cardOpen 1.2s ease-in-out forwards';
+        setTimeout(function(){
+            cardWrapper.classList.add('done');
+            setTimeout(function(){ cardWrapper.classList.add('hidden'); },700);
+        },1200);
+    }
+    cardFront.addEventListener('click', dismissCard);
+    setTimeout(function(){ if(!cardClicked) dismissCard(); },4000);
+
+    // === LOADING ===
+    var loadBar = document.getElementById('loadingBar');
+    var loadProgress = 0;
+    var loadTimer = setInterval(function(){
+        loadProgress += Math.random()*15 + 5;
+        if(loadProgress >= 100){
+            loadProgress = 100;
+            loadBar.style.width = '100%';
+            clearInterval(loadTimer);
+            setTimeout(function(){
+                var el = document.getElementById('loading');
+                el.classList.add('hide');
+                setTimeout(function(){ el.style.display = 'none'; },800);
+                animateTitle();
+                startEffects();
+            },500);
+        }
+        loadBar.style.width = loadProgress + '%';
+    },200);
+
+    // === PERSONALIZATION ===
+    var params = new URLSearchParams(window.location.search);
+    var recipientName = params.get('to');
+    var greetEl = document.getElementById('greetingText');
+    if(recipientName){
+        document.title = 'Trung Thu vui vẻ, ' + recipientName + '!';
+        var safeName = recipientName.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        greetEl.innerHTML = 'Gửi <strong style="color:#ffd700;font-size:1.15em">' + safeName + '</strong> — Trung Thu vui vẻ nhé! &#127774;';
+    } else {
+        typeWriter(greetEl, 'Chúc bạn một mùa Trung Thu rộn ràng và ấm áp!', 0);
+    }
+
+    function typeWriter(el, text, i){
+        if(i < text.length){
+            el.textContent += text.charAt(i);
+            setTimeout(function(){ typeWriter(el, text, i+1); },55);
+        }
+    }
+
+    // === ANIMATED TITLE ===
+    function animateTitle(){
+        var titleEl = document.getElementById('titleText');
+        var text = titleEl.textContent;
+        titleEl.textContent = '';
+        for(var i=0;i<text.length;i++){
+            var span = document.createElement('span');
+            span.className = 'title-letter';
+            if(text[i]===' '){
+                span.classList.add('space');
+                span.innerHTML = '&nbsp;';
+            } else {
+                span.textContent = text[i];
+            }
+            span.style.animationDelay = (i*0.08)+'s';
+            titleEl.appendChild(span);
+        }
+    }
+
+    // === MOUSE PARALLAX ===
+    var bgLayer = document.getElementById('bgLayer');
+    document.addEventListener('mousemove',function(e){
+        var x = (e.clientX/window.innerWidth - 0.5)*12;
+        var y = (e.clientY/window.innerHeight - 0.5)*12;
+        bgLayer.style.transform = 'translate('+(-x)+'px,'+(-y)+'px)';
+    });
+
+    // === STARS ===
+    var canvas = document.getElementById('starCanvas');
+    var ctx = canvas.getContext('2d');
+    var stars = [];
+
+    function resizeCanvas(){
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createStar(){
+        return {
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height*0.7,
+            r: Math.random()*1.5 + 0.5,
+            twinkleSpeed: Math.random()*0.02 + 0.005,
+            twinklePhase: Math.random()*Math.PI*2,
+            baseOpacity: Math.random()*0.4 + 0.3
+        };
+    }
+    var starCount = Math.min(Math.floor(canvas.width*canvas.height/5000),250);
+    for(var i=0;i<starCount;i++) stars.push(createStar());
+
+    var time = 0;
+    function drawStars(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        time += 0.016;
+        for(var i=0;i<stars.length;i++){
+            var s = stars[i];
+            var opacity = s.baseOpacity + Math.sin(time*s.twinkleSpeed*60 + s.twinklePhase)*0.3;
+            if(opacity < 0) opacity = 0;
+            if(opacity > 1) opacity = 1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+            ctx.fillStyle = 'rgba(255,255,240,' + opacity + ')';
+            ctx.fill();
+            if(s.r > 1){
+                ctx.beginPath();
+                ctx.moveTo(s.x - s.r*2, s.y);
+                ctx.lineTo(s.x + s.r*2, s.y);
+                ctx.moveTo(s.x, s.y - s.r*2);
+                ctx.lineTo(s.x, s.y + s.r*2);
+                ctx.strokeStyle = 'rgba(255,255,240,' + (opacity*0.3) + ')';
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+        requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // === FLOATING LANTERNS ===
+    var lanternColors = [
+        {color1:'#ff4500',color2:'#cc3700',glow:'rgba(255,69,0,0.4)'},
+        {color1:'#ff6b35',color2:'#cc5528',glow:'rgba(255,107,53,0.4)'},
+        {color1:'#ffd700',color2:'#ccad00',glow:'rgba(255,215,0,0.4)'},
+        {color1:'#ff1493',color2:'#cc1076',glow:'rgba(255,20,147,0.3)'},
+        {color1:'#ff8c00',color2:'#cc7000',glow:'rgba(255,140,0,0.4)'},
+    ];
+
+    function createFloatingLantern(){
+        var scheme = lanternColors[Math.floor(Math.random()*lanternColors.length)];
+        var size = 20 + Math.random()*20;
+        var container = document.createElement('div');
+        container.className = 'lantern';
+        container.style.left = (Math.random()*90 + 5) + 'vw';
+        container.style.setProperty('--drift',(Math.random()*100-50)+'px');
+        container.style.animationDuration = (15 + Math.random()*15)+'s';
+        container.style.animationDelay = (Math.random()*8)+'s';
+
+        var body = document.createElement('div');
+        body.className = 'lantern-body';
+        body.style.setProperty('--size',size+'px');
+        body.style.setProperty('--color1',scheme.color1);
+        body.style.setProperty('--color2',scheme.color2);
+        body.style.setProperty('--glow',scheme.glow);
+        body.style.animationDelay = (Math.random()*2)+'s';
+
+        var light = document.createElement('div');
+        light.className = 'lantern-light';
+        body.appendChild(light);
+        container.appendChild(body);
+        document.body.appendChild(container);
+        setTimeout(function(){ container.remove(); },(15+15)*1000+10000);
+    }
+
+    var lanternInterval;
+    function startLanterns(){
+        createFloatingLantern();
+        createFloatingLantern();
+        createFloatingLantern();
+        lanternInterval = setInterval(createFloatingLantern, 3000);
+    }
+
+    // === FIREFLIES ===
+    function createFireflies(){
+        for(var i=0;i<12;i++){
+            var ff = document.createElement('div');
+            ff.className = 'firefly';
+            ff.style.left = (Math.random()*90+5)+'%';
+            ff.style.top = (Math.random()*70+15)+'%';
+            ff.style.setProperty('--dur',(4+Math.random()*6)+'s');
+            ff.style.setProperty('--delay',(Math.random()*5)+'s');
+            ff.style.setProperty('--dx',(Math.random()*100-50)+'px');
+            ff.style.setProperty('--dy',(Math.random()*80-40)+'px');
+            var size = 2+Math.random()*3;
+            ff.style.width = size+'px';
+            ff.style.height = size+'px';
+            document.body.appendChild(ff);
+        }
+    }
+
+    // === CLOUDS ===
+    function createClouds(){
+        for(var i=0;i<3;i++){
+            var c = document.createElement('div');
+            c.className = 'cloud';
+            c.style.width = (200+Math.random()*300)+'px';
+            c.style.height = (60+Math.random()*80)+'px';
+            c.style.top = (5+Math.random()*25)+'%';
+            c.style.animationDuration = (40+Math.random()*30)+'s';
+            c.style.animationDelay = (-Math.random()*40)+'s';
+            document.body.appendChild(c);
+        }
+    }
+
+    // === TWINKLE STAR OVERLAYS ===
+    function createTwinkleStars(){
+        var colors = ['#ffd700','#fff','#ffe4b5'];
+        for(var i=0;i<12;i++){
+            var star = document.createElement('div');
+            star.className = 'twinkle-star';
+            star.textContent = '✦';
+            star.style.left = (Math.random()*90+5)+'%';
+            star.style.top = (Math.random()*40+5)+'%';
+            star.style.fontSize = (Math.random()*10+6)+'px';
+            star.style.color = colors[Math.floor(Math.random()*colors.length)];
+            star.style.setProperty('--dur',(2+Math.random()*3)+'s');
+            star.style.setProperty('--delay',(Math.random()*3)+'s');
+            document.body.appendChild(star);
+        }
+    }
+
+    // === START EFFECTS ===
+    function startEffects(){
+        startLanterns();
+        createFireflies();
+        createClouds();
+        createTwinkleStars();
+        document.getElementById('musicCtrl').classList.add('visible');
+    }
+
+    // === COUNTDOWN ===
+    function getMidAutumnDate(year){
+        var dates = {
+            2025: new Date(2025,9,6),
+            2026: new Date(2026,8,25),
+            2027: new Date(2027,9,15),
+            2028: new Date(2028,9,3),
+            2029: new Date(2029,8,22),
+            2030: new Date(2030,8,12),
+        };
+        return dates[year] || new Date(year,8,15);
+    }
+
+    function flipNum(id, val){
+        var el = document.getElementById(id);
+        if(el.textContent !== val){
+            el.textContent = val;
+            el.classList.remove('flip');
+            void el.offsetWidth;
+            el.classList.add('flip');
+        }
+    }
+
+    function updateCountdown(){
+        var now = new Date();
+        var target = getMidAutumnDate(now.getFullYear());
+        if(now > target) target = getMidAutumnDate(now.getFullYear()+1);
+
+        var diff = target - now;
+        if(diff <= 0){
+            document.getElementById('cdDays').textContent = '🏮';
+            document.getElementById('cdHours').textContent = '🥮';
+            document.getElementById('cdMins').textContent = '🌕';
+            document.getElementById('cdSecs').textContent = '🐇';
+            return;
+        }
+
+        var days = Math.floor(diff/86400000);
+        var hours = Math.floor((diff%86400000)/3600000);
+        var mins = Math.floor((diff%3600000)/60000);
+        var secs = Math.floor((diff%60000)/1000);
+
+        flipNum('cdDays', String(days).padStart(2,'0'));
+        flipNum('cdHours', String(hours).padStart(2,'0'));
+        flipNum('cdMins', String(mins).padStart(2,'0'));
+        flipNum('cdSecs', String(secs).padStart(2,'0'));
+
+        setTimeout(updateCountdown, 1000);
+    }
+    updateCountdown();
+
+    // === QUOTES ===
+    var quotes = [
+        "Trung Thu về, trăng sáng ngời, cùng nhau rước đèn vui vẻ!",
+        "Ánh trăng Rằm soi sáng những yêu thương giản dị nhất",
+        "Chúc bạn một mùa Trung Thu ngọt ngào như bánh nướng bánh dẻo",
+        "Trăng Rằm tháng Tám — đẹp nhất là khi có người thương bên cạnh",
+        "Đêm Trung Thu, đèn lồng sáng, tiếng trống lân rộn rã khắp nơi",
+        "Mong rằng mọi ước mơ đều tròn đầy như vầng trăng đêm nay",
+        "Trung Thu là Tết của yêu thương, của tuổi thơ và kỷ niệm",
+        "Chúc bạn và gia đình một đêm Trung Thu thật ấm áp!"
+    ];
+    var quoteEl = document.getElementById('quoteText');
+    var quoteIdx = 0;
+    quoteEl.textContent = quotes[0];
+
+    setInterval(function(){
+        quoteEl.style.opacity = '0';
+        setTimeout(function(){
+            quoteIdx = (quoteIdx+1) % quotes.length;
+            quoteEl.textContent = quotes[quoteIdx];
+            quoteEl.style.opacity = '1';
+        },500);
+    },5000);
+
+    // === MUSIC ===
+    var bgMusic = document.getElementById('bgMusic');
+    var playBtn = document.getElementById('playBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var trackNameEl = document.getElementById('trackName');
+    var isPlaying = false;
+    var currentTrack = 0;
+
+    var playlist = [
+        {src:'music/1.mp3', name:'Nhạc Trung Thu 1'},
+        {src:'music/2.mp3', name:'Nhạc Trung Thu 2'},
+        {src:'music/3.mp3', name:'Nhạc Trung Thu 3'},
+    ];
+
+    function loadTrack(idx){
+        bgMusic.src = playlist[idx].src;
+        trackNameEl.textContent = playlist[idx].name;
+    }
+    loadTrack(0);
+
+    function fadeInMusic(audio){
+        var vol = 0;
+        var iv = setInterval(function(){
+            vol += 0.05;
+            if(vol >= 0.6){ vol=0.6; clearInterval(iv); }
+            audio.volume = vol;
+        },100);
+    }
+
+    function startMusic(){
+        bgMusic.volume = 0;
+        bgMusic.play().then(function(){
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+            fadeInMusic(bgMusic);
+        }).catch(function(){});
+    }
+
+    playBtn.addEventListener('click',function(){
+        if(isPlaying){
+            bgMusic.pause();
+            playBtn.textContent = '▶';
+            isPlaying = false;
+        } else {
+            bgMusic.play().then(function(){
+                playBtn.textContent = '⏸';
+                isPlaying = true;
+                if(bgMusic.volume < 0.1) fadeInMusic(bgMusic);
+            }).catch(function(){});
+        }
+    });
+
+    nextBtn.addEventListener('click',function(){
+        currentTrack = (currentTrack+1)%playlist.length;
+        loadTrack(currentTrack);
+        bgMusic.play().then(function(){
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+            if(bgMusic.volume < 0.1) fadeInMusic(bgMusic);
+        }).catch(function(){});
+    });
+
+    bgMusic.addEventListener('ended',function(){
+        currentTrack = (currentTrack+1)%playlist.length;
+        loadTrack(currentTrack);
+        bgMusic.play();
+    });
+
+    // Lantern click → start music
+    document.getElementById('lanternLeft').addEventListener('click',function(){
+        if(!isPlaying){ startMusic(); burstConfetti(); }
+        else burstConfetti();
+        var hint = document.getElementById('clickHint');
+        if(hint) hint.style.display = 'none';
+    });
+    document.getElementById('lanternRight').addEventListener('click',function(){
+        if(!isPlaying){ startMusic(); burstConfetti(); }
+        else burstConfetti();
+        var hint = document.getElementById('clickHint');
+        if(hint) hint.style.display = 'none';
+    });
+
+    // === CONFETTI ===
+    function burstConfetti(){
+        var colors = ['#ffd700','#ff6b35','#ff1493','#ff4500','#ffa500','#fff','#ff8c00'];
+        for(var i=0;i<30;i++){
+            (function(i){
+                setTimeout(function(){
+                    var c = document.createElement('div');
+                    c.className = 'confetti';
+                    c.style.left = (Math.random()*100)+'vw';
+                    c.style.top = '-10px';
+                    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+                    c.style.borderRadius = Math.random()>0.5?'50%':'2px';
+                    c.style.width = (Math.random()*8+4)+'px';
+                    c.style.height = (Math.random()*8+4)+'px';
+                    document.body.appendChild(c);
+                    setTimeout(function(){ c.remove(); },3500);
+                },i*50);
+            })(i);
+        }
+    }
+
+    // === FIREWORKS ===
+    function launchFirework(){
+        var cx = Math.random()*window.innerWidth*0.6 + window.innerWidth*0.2;
+        var cy = Math.random()*window.innerHeight*0.4 + 50;
+        var fwColors = ['#ffd700','#ff6b35','#ff1493','#ff4500','#ffa500','#fff','#ff8c00','#7b68ee'];
+        var color = fwColors[Math.floor(Math.random()*fwColors.length)];
+
+        for(var i=0;i<24;i++){
+            var angle = (Math.PI*2/24)*i;
+            var speed = 2+Math.random()*3;
+            var vx = Math.cos(angle)*speed;
+            var vy = Math.sin(angle)*speed;
+
+            var p = document.createElement('div');
+            p.className = 'firework-particle';
+            p.style.left = cx+'px';
+            p.style.top = cy+'px';
+            p.style.background = color;
+            p.style.boxShadow = '0 0 6px '+color;
+            document.body.appendChild(p);
+
+            (function(particle,vxp,vyp){
+                var x=cx,y=cy,opacity=1,gravity=0.05;
+                function animate(){
+                    x+=vxp;y+=vyp;vyp+=gravity;opacity-=0.015;
+                    if(opacity<=0){particle.remove();return}
+                    particle.style.left=x+'px';
+                    particle.style.top=y+'px';
+                    particle.style.opacity=opacity;
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            })(p,vx,vy);
+        }
+    }
+    setInterval(launchFirework,5000);
+    setTimeout(launchFirework,3000);
+
+    // === CURSOR SPARKLE ===
+    var sparkleColors = ['#ffd700','#ff6b35','#ff4500','#ffa500','#fff','#ff8c00'];
+    var sparkleThrottle = 0;
+    function addSparkle(x,y){
+        var s = document.createElement('div');
+        s.className = 'sparkle';
+        var size = 3+Math.random()*6;
+        s.style.width = size+'px';
+        s.style.height = size+'px';
+        s.style.left = x+'px';
+        s.style.top = y+'px';
+        s.style.background = sparkleColors[Math.floor(Math.random()*sparkleColors.length)];
+        s.style.boxShadow = '0 0 6px '+s.style.background;
+        document.body.appendChild(s);
+        setTimeout(function(){ s.remove(); },800);
+    }
+    document.addEventListener('mousemove',function(e){
+        var now = Date.now();
+        if(now-sparkleThrottle>50){
+            sparkleThrottle=now;
+            addSparkle(e.clientX,e.clientY);
+        }
+    });
+    document.addEventListener('touchmove',function(e){
+        var now = Date.now();
+        if(now-sparkleThrottle>50){
+            sparkleThrottle=now;
+            var t=e.touches[0];
+            addSparkle(t.clientX,t.clientY);
+        }
+    },{passive:true});
+
+    // === SHARE MODAL ===
+    var shareModal = document.getElementById('shareModal');
+    var friendInput = document.getElementById('friendName');
+    var linkDisplay = document.getElementById('linkDisplay');
+    var copyBtn = document.getElementById('copyBtn');
+
+    document.getElementById('shareBtn').addEventListener('click',function(){
+        shareModal.classList.add('show');
+        friendInput.value = '';
+        linkDisplay.style.display = 'none';
+        copyBtn.textContent = 'Tạo link';
+        friendInput.focus();
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click',function(){
+        shareModal.classList.remove('show');
+    });
+
+    shareModal.addEventListener('click',function(e){
+        if(e.target === shareModal) shareModal.classList.remove('show');
+    });
+
+    copyBtn.addEventListener('click',function(){
+        var name = friendInput.value.trim();
+        if(!name){ friendInput.focus(); return; }
+
+        if(copyBtn.textContent === 'Tạo link'){
+            var base = window.location.origin + window.location.pathname;
+            var link = base + '?to=' + encodeURIComponent(name);
+            linkDisplay.textContent = link;
+            linkDisplay.style.display = 'block';
+            copyBtn.textContent = 'Sao chép link';
+        } else {
+            navigator.clipboard.writeText(linkDisplay.textContent).then(function(){
+                copyBtn.textContent = 'Đã sao chép! ✓';
+                setTimeout(function(){ copyBtn.textContent = 'Sao chép link'; },2000);
+            }).catch(function(){
+                var ta = document.createElement('textarea');
+                ta.value = linkDisplay.textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                copyBtn.textContent = 'Đã sao chép! ✓';
+                setTimeout(function(){ copyBtn.textContent = 'Sao chép link'; },2000);
+            });
+        }
+    });
+
+    friendInput.addEventListener('keydown',function(e){
+        if(e.key === 'Enter') copyBtn.click();
+    });
+
+    // === GIFT BOX ===
+    var giftMessages = [
+        "Trung Thu vui vẻ, trăng tròn hạnh phúc! 🌕",
+        "Chúc bạn ngọt ngào như bánh dẻo! 🥮",
+        "Đêm nay trăng sáng, lòng người ấm áp! ✨",
+        "Rước đèn đi chơi, vui như thuở nhỏ! 🏮",
+        "Chúc gia đình bạn tràn đầy tiếng cười! 😊",
+        "Trăng Rằm soi sáng, tình thương bền lâu! 💛",
+        "Chú Cuội ngồi gốc cây đa, gửi lời chúc tới bạn! 🌳",
+        "Mùa Trung Thu ấm áp bên người thân yêu! ❤️"
+    ];
+    var giftBox = document.getElementById('giftBox');
+    var giftPopup = null;
+
+    giftBox.addEventListener('click',function(){
+        giftBox.classList.remove('opened');
+        void giftBox.offsetWidth;
+        giftBox.classList.add('opened');
+        burstConfetti();
+
+        if(giftPopup) giftPopup.remove();
+        giftPopup = document.createElement('div');
+        giftPopup.className = 'gift-popup';
+        giftPopup.textContent = giftMessages[Math.floor(Math.random()*giftMessages.length)];
+        document.body.appendChild(giftPopup);
+
+        setTimeout(function(){
+            if(giftPopup){ giftPopup.remove(); giftPopup=null; }
+        },3500);
+    });
+
+    // Hide click hint after 8s
+    setTimeout(function(){
+        var hint = document.getElementById('clickHint');
+        if(hint) hint.style.opacity = '0';
+        setTimeout(function(){ if(hint) hint.style.display='none'; },1000);
+    },8000);
+})();
+</script>
+</body>
+</html>
